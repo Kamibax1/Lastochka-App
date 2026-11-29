@@ -40,7 +40,7 @@ public class TicketEntity {
     @Column(name = "expired_at")
     private Instant expiredAt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY   )
     @JoinColumn(name = "user_id", nullable = false)
     private UserEntity user;
 
