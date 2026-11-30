@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="19dp"
+    android:height="19dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Круг лупы: <circle cx="11" cy="11" r="7"/> -->
+    <path
+        android:pathData="M4,11 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Ручка лупы: <path d="m20 20-4-4"/> -->
+    <path
+        android:pathData="m20,20 -4,-4"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

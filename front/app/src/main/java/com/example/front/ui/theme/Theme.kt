@@ -11,13 +11,23 @@ import androidx.compose.ui.graphics.Color
 private val LightColors = lightColorScheme(
     primary = Red,
     onPrimary = Color.White,
-    onSurface = InkLight
+    surface = Color.White,
+    onSurface = InkLight,
+    background = BgLight,
+    outline = LineLight,
+    secondary = Surface2Light,
+    onSecondary = MutedLight
 )
 
 private val DarkColors = darkColorScheme(
     primary = Red,
     onPrimary = Color.White,
-    onSurface = InkDark
+    surface = SurfaceDark,
+    onSurface = InkDark,
+    background = BgDark,
+    outline = LineDark,
+    secondary = Surface2Dark,
+    onSecondary = MutedDark
 )
 
 @Composable

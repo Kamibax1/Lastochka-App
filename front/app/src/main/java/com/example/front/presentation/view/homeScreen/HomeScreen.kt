@@ -1,28 +1,34 @@
 package com.example.front.presentation.view.homeScreen
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Hub
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.example.front.R
-import com.example.front.ui.theme.LastochkaPreview
-import com.example.front.ui.theme.LastochkaTheme
-import com.example.front.ui.theme.ThemePreviews
-import com.example.front.ui.theme.TitleApp
+import com.example.front.presentation.view.common.BottomNav
+import com.example.front.presentation.view.common.HeadBoardWithLogin
+import com.example.front.presentation.view.homeScreen.common.HeroBanner
+import com.example.front.presentation.view.homeScreen.common.searchRouteCard.SearchRouteCard
+import com.example.front.ui.theme.*
 
 @ThemePreviews
 @Composable
 fun Pr() {
     LastochkaTheme {
-        HomeScreen()
+        YourTrip()
     }
 }
 
@@ -30,70 +36,62 @@ fun Pr() {
 fun HomeScreen() {
     Scaffold(
         topBar = {
-            HeadBoard()
+            HeadBoardWithLogin()
         },
 
         bottomBar = {
             BottomNav()
         }
     ) { innerPadding ->
-        Box(
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
                 .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
         ) {
-            //Navigation(navController = navController)
+            HeroBanner()
+
+            Box(
+                modifier = Modifier
+                    .padding(horizontal = 20.dp)
+                    .offset(y = (-66).dp)
+            ) {
+                SearchRouteCard()
+            }
         }
     }
 }
 
 @Composable
-fun HeadBoard() {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(24.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            stringResource(id = R.string.app_title),
-            color = MaterialTheme.colorScheme.onSurface,
-            style = TitleApp
-        )
-        Button(
-            onClick = {}
-        ) {
-            Text(stringResource(id = R.string.sign_in))
-        }
-    }
-}
-
-@Composable
-fun BottomNav() {
-//    val items = listOf(
-//    )
-
-    NavigationBar(
-        tonalElevation = 8.dp,
+fun YourTrip() {
+    Column(
         modifier = Modifier.fillMaxWidth()
-    ) {
-        NavigationBarItem(
-            icon = {
-                Icon(
-                    Icons.Outlined.Hub,
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp)
+    ){
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.Bottom
+        ){
+            Column{
+                Text(
+                    "ВАША ПОЕЗДКА",
+                    style = ManropeText,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 10.sp,
+                    letterSpacing = 1.5.sp
                 )
-            },
-            label = { Text(" ") },
-            selected = false,
-            onClick = { },
-            colors = NavigationBarItemDefaults.colors(
-                selectedIconColor = Color.White,
-                selectedTextColor = Color.White,
-                indicatorColor = Color.Transparent
+                Text(
+                    "Ближайшие билеты",
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontFamily = Manrope,
+                    fontSize = 19.sp,
+                    lineHeight = 1.25.em
+                )
+            }
+            Text(
+                "все",
+                modifier = Modifier.clickable {}
             )
-        )
+        }
     }
 }

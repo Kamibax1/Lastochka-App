@@ -3,4 +3,5 @@
     <string name="app_title">Ласточка</string>
     <string name="sign_in">Войти</string>
     <string name="sign_up">Зарегистрироваться</string>
+    <string name="search_tickets">Найти билеты</string>
 </resources>

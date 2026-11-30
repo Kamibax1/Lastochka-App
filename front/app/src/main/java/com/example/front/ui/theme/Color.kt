@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 
 val Red = Color(0xFFD7192D)
 val RedDeep = Color(0xFFA70F20)
+val PastelPink = Color(0xFFFF9AA6)
 
 //Light
 val InkLight = Color(0xFF171719)
