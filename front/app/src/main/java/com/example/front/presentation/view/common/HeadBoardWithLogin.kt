@@ -2,42 +2,33 @@ package com.example.front.presentation.view.common
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Commute
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.front.R
-import com.example.front.ui.theme.ManropeText
-import com.example.front.ui.theme.TitleApp
+import com.example.front.ui.theme.appColors
 
 @Composable
-fun HeadBoardWithLogin() {
+fun HeadBoardWithLogin(
+    onToggleTheme: () -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surface)
             .padding(
                 start = 22.dp,
                 top = 30.dp,
@@ -69,43 +60,33 @@ fun HeadBoardWithLogin() {
             }
             Text(
                 stringResource(id = R.string.app_title),
-                color = MaterialTheme.colorScheme.onSurface,
-                style = TitleApp
+                style = MaterialTheme.typography.titleLarge.copy(letterSpacing = (-0.5).sp)
             )
         }
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(
-                shape = RoundedCornerShape(12.dp),
-                contentPadding = PaddingValues(
-                    horizontal = 14.dp,
-                    vertical = 0.dp
-                ),
-                onClick = {}
+            Box(
+                Modifier
+                    .clickable(onClick = {})
+                    .padding(horizontal = 4.dp),
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    style = ManropeText,
-                    fontSize = 11.sp,
-                    text = stringResource(id = R.string.sign_in)
+                    "Войти",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.appColors.accent
                 )
             }
 
-            IconButton(
+            Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.surface,
-                        shape = CircleShape
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = MaterialTheme.colorScheme.outline,
-                        shape = CircleShape
-                    )
-                    .clip(CircleShape),
-                onClick = {}
+                    .size(44.dp)
+                    .border(1.dp, MaterialTheme.appColors.line, CircleShape)
+                    .background(MaterialTheme.appColors.soft, CircleShape)
+                    .clickable(onClick = onToggleTheme),
+                contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = if(isSystemInDarkTheme()) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
